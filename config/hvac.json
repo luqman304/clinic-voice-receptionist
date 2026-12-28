@@ -1,0 +1,26 @@
+{
+  "sample_data": true,
+  "kind": "trades",
+  "business": {"name": "Clim & Chaud Services", "spoken_name_en": "Clim and Chaud Services", "spoken_name_fr": "Clim et Chaud Services", "description": "a heating and air conditioning company in the Paris region"},
+  "timezone": "Europe/Paris",
+  "phone_country_code": "33",
+  "languages": ["en-GB", "fr-FR"],
+  "hours": {"mon": [["08:00", "18:00"]], "tue": [["08:00", "18:00"]], "wed": [["08:00", "18:00"]], "thu": [["08:00", "18:00"]], "fri": [["08:00", "18:00"]], "sat": [["09:00", "12:00"]], "sun": []},
+  "closed_dates": ["2027-01-01", "2027-03-29", "2027-05-01", "2027-05-06", "2027-05-08", "2027-05-17", "2027-07-14", "2027-08-15", "2027-11-01", "2027-11-11", "2027-12-25"],
+  "booking": {"slot_step_minutes": 60, "minimum_notice_minutes": 120, "days_ahead": 30, "offers": 3},
+  "services": [
+    {"id": "repair", "en": "repair visit", "fr": "dépannage", "minutes": 120},
+    {"id": "maintenance", "en": "annual maintenance", "fr": "entretien annuel", "minutes": 60},
+    {"id": "quote", "en": "quote visit", "fr": "visite pour devis", "minutes": 60}
+  ],
+  "service_area": ["75", "92", "93", "94", "78000", "78100"],
+  "jobs": {"pipeline": "default", "stage": "appointmentscheduled", "emergency_stage": "qualifiedtobuy"},
+  "urgent": {
+    "keywords": ["gas smell", "smell gas", "carbon monoxide", "no heating", "water everywhere", "flooding", "sparks", "emergency", "odeur de gaz", "monoxyde", "plus de chauffage", "fuite", "inondation", "étincelles", "urgence"],
+    "transfer_after_hours": true,
+    "emergency_services_en": "If you smell gas or feel unwell, go outside now and call 112 before anything else.",
+    "emergency_services_fr": "Si vous sentez le gaz ou si vous vous sentez mal, sortez tout de suite et appelez le 112 avant toute chose."
+  },
+  "reminder_hours_before": 24,
+  "retell": {"model": "claude-5.6-sonnet", "voice_id": "retell-Cimo", "max_call_minutes": 10, "retention_days": 30}
+}

@@ -1,0 +1,21 @@
+services:
+  reception:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+      GOOGLE_SERVICE_ACCOUNT_FILE: /run/google.json
+    volumes:
+      - data:/app/data
+      - ${GOOGLE_SERVICE_ACCOUNT_FILE:-./google-service-account.json}:/run/google.json:ro
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${PUBLIC_URL:?set PUBLIC_URL in .env} --to reception:8000
+    volumes:
+      - caddy:/data
+volumes:
+  data:
+  caddy:

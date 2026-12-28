@@ -1,0 +1,16 @@
+{
+  "environment": "local sandbox, no live phone or voice model",
+  "calls": 15,
+  "outcomes": {
+    "booked": 6,
+    "moved": 2,
+    "cancelled": 1,
+    "answered": 3,
+    "message taken": 2,
+    "transferred": 1
+  },
+  "double_bookings": 0,
+  "calendar_matches_records": true,
+  "texts_sent": 12,
+  "transfers_connected": "1 of 1 (simulated)"
+}

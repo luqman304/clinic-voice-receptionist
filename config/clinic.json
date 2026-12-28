@@ -1,0 +1,29 @@
+{
+  "sample_data": true,
+  "kind": "clinic",
+  "business": {"name": "Cabinet Dentaire Belleville", "spoken_name_en": "Belleville Dental Clinic", "spoken_name_fr": "Cabinet Dentaire Belleville", "description": "a dental clinic in Paris"},
+  "timezone": "Europe/Paris",
+  "phone_country_code": "33",
+  "languages": ["en-GB", "fr-FR"],
+  "hours": {
+    "mon": [["09:00", "12:30"], ["14:00", "18:30"]], "tue": [["09:00", "12:30"], ["14:00", "18:30"]],
+    "wed": [["09:00", "12:30"], ["14:00", "18:30"]], "thu": [["09:00", "12:30"], ["14:00", "18:30"]],
+    "fri": [["09:00", "12:30"], ["14:00", "17:00"]], "sat": [], "sun": []
+  },
+  "closed_dates": ["2027-01-01", "2027-03-29", "2027-05-01", "2027-05-06", "2027-05-08", "2027-05-17", "2027-07-14", "2027-08-15", "2027-11-01", "2027-11-11", "2027-12-25"],
+  "booking": {"slot_step_minutes": 30, "minimum_notice_minutes": 60, "days_ahead": 45, "offers": 3},
+  "services": [
+    {"id": "checkup", "en": "check-up", "fr": "consultation de contrôle", "minutes": 30},
+    {"id": "cleaning", "en": "teeth cleaning", "fr": "détartrage", "minutes": 30},
+    {"id": "whitening", "en": "whitening consultation", "fr": "consultation blanchiment", "minutes": 30},
+    {"id": "first_visit", "en": "first visit", "fr": "première visite", "minutes": 60}
+  ],
+  "urgent": {
+    "keywords": ["severe pain", "unbearable", "emergency", "won't stop bleeding", "swollen face", "knocked out", "douleur intense", "douleur insupportable", "très mal", "urgence", "saigne beaucoup", "saignement", "visage gonflé"],
+    "transfer_after_hours": false,
+    "emergency_services_en": "If you are in danger or cannot breathe or swallow, hang up and call 15 or 112 now.",
+    "emergency_services_fr": "Si vous êtes en danger, ou si vous avez du mal à respirer ou à avaler, raccrochez et appelez le 15 ou le 112."
+  },
+  "reminder_hours_before": 24,
+  "retell": {"model": "claude-5.6-sonnet", "voice_id": "retell-Cimo", "max_call_minutes": 10, "retention_days": 30}
+}
