@@ -1,4 +1,4 @@
-"""Local stand-in for Google, Twilio, HubSpot, Slack and Retell, used by the tests. Never part of a client deployment.
+"""Local stand-in for Google, Twilio, HubSpot, Slack and Retell, used by the tests and the public sample page. Never part of a client deployment.
 
 It copies each service's request format and can break any of them: faults["calendar"] = 401 | 500 | "timeout" | "after" (does the work, then times out).
 """
@@ -17,8 +17,8 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 
 
 class Vendors:
-    def __init__(self):
-        self.key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    def __init__(self, key=None):
+        self.key = key or rsa.generate_private_key(public_exponent=65537, key_size=2048)
         self.lock = threading.Lock()
         self.reset()
         outer = self
@@ -62,6 +62,10 @@ class Vendors:
         self.url = f"http://127.0.0.1:{self.server.server_port}"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
+    def stop(self):
+        self.server.shutdown()
+        self.server.server_close()
+
     def reset(self):
         self.events, self.sheets, self.sms, self.deals, self.slack_posts, self.retell_log, self.retell_calls = (
             {},
@@ -79,6 +83,36 @@ class Vendors:
             serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()
         ).decode()
         return {"client_email": "reception@sandbox.example", "private_key": pem, "token_uri": f"{self.url}/token"}
+
+    def settings(self, folder, profile="clinic", **extra) -> dict:
+        """Environment for a server that talks to this stand-in only. `folder` receives the key file and the database."""
+        key, u = folder / "google.json", self.url
+        key.write_text(json.dumps(self.service_account()))
+        return {
+            "PROFILE": profile,
+            "PUBLIC_URL": "https://reception.example",
+            "DATA_DIR": str(folder / "data"),
+            "ADMIN_PASSWORD": "sandbox-admin",
+            "RETELL_API_KEY": "sandbox-retell",
+            "RETELL_URL": f"{u}/retell",
+            "RETELL_PHONE_NUMBER": "+33180000000",
+            "GOOGLE_SERVICE_ACCOUNT_FILE": str(key),
+            "GOOGLE_CALENDAR_IDS": "dentist-a@group.example,dentist-b@group.example",
+            "GOOGLE_CALENDAR_URL": f"{u}/calendar",
+            "GOOGLE_SHEETS_URL": f"{u}/sheetsapi",
+            "GOOGLE_SHEET_ID": "sheet1",
+            "TWILIO_URL": f"{u}/twilio",
+            "TWILIO_ACCOUNT_SID": "AC1",
+            "TWILIO_AUTH_TOKEN": "sandbox-twilio",
+            "TWILIO_FROM": "+33190000000",
+            "TRANSFER_NUMBER": "+33611111111",
+            "ON_CALL_NUMBER": "+33622222222",
+            "STAFF_ALERT_SMS": "+33633333333",
+            "HUBSPOT_URL": f"{u}/hubspot",
+            "HUBSPOT_TOKEN": "sandbox-hubspot",
+            "SYNC_GRACE_SECONDS": "0",
+            **extra,
+        }
 
     def token(self, method, path, query, raw, headers):
         claim = jwt.decode(

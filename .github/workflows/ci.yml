@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+  image:
+    # The live page has to fit a free server: 512 MB and a tenth of a processor.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f live/Dockerfile -t reception-live .
+      - run: docker run -d --name live -p 10000:10000 --memory 512m --cpus 0.1 reception-live
+      - run: for i in $(seq 90); do curl -fs localhost:10000/healthz && exit 0; sleep 1; done; docker logs live; exit 1
+      - name: Thirty visitors, one after another, each booking a visit
+        run: python3 live/check.py http://localhost:10000 30
+      - run: docker stats --no-stream live; test "$(docker inspect -f '{{.State.OOMKilled}}' live)" = false

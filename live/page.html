@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI receptionist: ring the clinic</title>
+<meta name="description" content="Play the caller, book a slot, and watch the calendar, the texts and the call record change.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header><strong>Clinic receptionist</strong><a href="https://github.com/luqman304/clinic-voice-receptionist">Code on GitHub</a></header>
+<main>
+  <h1>Ring the dentist. Get a slot.</h1>
+  <p class="lead">You are the caller. Type in English or French: book, move or cancel a visit, ask a question, or say it is urgent.
+    The server checks every time against the dentists' calendars and texts you a confirmation.</p>
+  <p class="note">Cabinet Dentaire Belleville is a sample clinic. On a phone line Retell AI listens and speaks; here you type and fixed rules reply.
+    Google Calendar, Google Sheets and Twilio are stand-ins on this server, so no text is really sent. Your visit is private and erased after 30 minutes.</p>
+
+  <div class="columns">
+    <section class="phone" aria-label="Phone call">
+      <div class="bar"><h2 id="state">Not on a call</h2><button type="button" id="hang" hidden>Hang up</button></div>
+      <div id="lines" role="log" aria-live="polite"></div>
+      <button type="button" class="main" id="ring" disabled>Ring the clinic</button>
+      <div id="choices" role="group" aria-label="Suggested answers"></div>
+      <form id="form" hidden>
+        <label for="text" class="hidden">What you say</label>
+        <input id="text" maxlength="300" autocomplete="off" placeholder="What do you say?">
+        <button class="main">Say it</button>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section class="office">
+      <article>
+        <div class="bar"><h2>Dentists' calendars</h2><button type="button" id="break" disabled>Disconnect the calendar</button></div>
+        <p class="legend"><span class="key mine"></span> your visit <span class="key busy"></span> another patient <span class="key free"></span> free. Each day shows dentist A, then dentist B.</p>
+        <div class="scroll"><div id="calendar"></div></div>
+        <p id="later" class="note"></p>
+      </article>
+      <div class="pair">
+        <article><h2>Texts</h2><div id="texts"></div></article>
+        <article><h2>What the server did</h2><ol id="steps"></ol></article>
+      </div>
+      <article><h2>Google Sheet, tab Calls</h2><div class="scroll"><table>
+        <thead><tr><th>Name</th><th>Language</th><th>Outcome</th><th>Summary</th></tr></thead><tbody id="calls"></tbody></table></div></article>
+    </section>
+  </div>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

@@ -23,34 +23,7 @@ class Line:
 
     def __init__(self, vendors, tmp, profile="clinic", now="2027-01-05T10:00:00+01:00", **extra):
         self.v, self.now = vendors, datetime.fromisoformat(now)
-        key = tmp / "google.json"
-        key.write_text(json.dumps(vendors.service_account()))
-        u = vendors.url
-        self.env = {
-            "PROFILE": profile,
-            "PUBLIC_URL": "https://reception.example",
-            "DATA_DIR": str(tmp / "data"),
-            "ADMIN_PASSWORD": "sandbox-admin",
-            "RETELL_API_KEY": "sandbox-retell",
-            "RETELL_URL": f"{u}/retell",
-            "RETELL_PHONE_NUMBER": "+33180000000",
-            "GOOGLE_SERVICE_ACCOUNT_FILE": str(key),
-            "GOOGLE_CALENDAR_IDS": "dentist-a@group.example,dentist-b@group.example",
-            "GOOGLE_CALENDAR_URL": f"{u}/calendar",
-            "GOOGLE_SHEETS_URL": f"{u}/sheetsapi",
-            "GOOGLE_SHEET_ID": "sheet1",
-            "TWILIO_URL": f"{u}/twilio",
-            "TWILIO_ACCOUNT_SID": "AC1",
-            "TWILIO_AUTH_TOKEN": "sandbox-twilio",
-            "TWILIO_FROM": "+33190000000",
-            "TRANSFER_NUMBER": "+33611111111",
-            "ON_CALL_NUMBER": "+33622222222",
-            "STAFF_ALERT_SMS": "+33633333333",
-            "HUBSPOT_URL": f"{u}/hubspot",
-            "HUBSPOT_TOKEN": "sandbox-hubspot",
-            "SYNC_GRACE_SECONDS": "0",
-            **extra,
-        }
+        self.env = vendors.settings(tmp, profile, **extra)
         self.app = create_app(settings.load(self.env), clock=lambda: self.now, background=False)
         self.http = TestClient(self.app)
         self.store, self.desk, self.worker = self.app.state.store, self.app.state.desk, self.app.state.worker
