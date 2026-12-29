@@ -10,6 +10,8 @@ sample data.
 
 **Live:** https://clinic-voice-receptionist.onrender.com (free hosting: the first visit can take a minute)
 
+![A finished call on the live site: the slot in the calendar, the text and the call record](docs/live.jpg)
+
 Play the caller by typing, in English or French. Book, move or cancel a visit, say it is urgent, or disconnect the
 calendar and call again. The page shows the calendars, the texts, the steps the server took and the call record.
 
