@@ -8,6 +8,15 @@ The same build runs two businesses by configuration: **Cabinet Dentaire Bellevil
 Services**, a heating company with emergency routing, a service area and a job pipeline. Both are fictional. All data is
 sample data.
 
+**Live:** https://clinic-voice-receptionist.onrender.com (free hosting: the first visit can take a minute)
+
+Play the caller by typing, in English or French. Book, move or cancel a visit, say it is urgent, or disconnect the
+calendar and call again. The page shows the calendars, the texts, the steps the server took and the call record.
+
+**What is real there:** this server, its booking rules, its database and its signed requests, one private copy per visitor.
+**What is not:** nobody speaks. On a phone line Retell AI listens and talks; the page uses [fixed rules](live/talker.py)
+instead, so it understands fewer phrasings. Google and Twilio are [stand-ins](sandbox/vendors.py), and no text is sent.
+
 ## How it works
 
 ```mermaid
@@ -100,6 +109,9 @@ python scripts/evaluate.py
 ```
 
 - `pytest` plays Retell against the real server, with a [local stand-in](sandbox/vendors.py) for each outside service.
+- It also holds whole conversations with the [live page](live/server.py) in both languages.
+- [CI](.github/workflows/ci.yml) runs all of this on every push. It then books 30 visits in a container held to the free
+  host's 512 MB of memory and 0.1 processor.
 - `evaluate.py` holds the 15 conversations as text with the real prompt and a real model. It needs an Anthropic key.
 
 | Acceptance test | Result |
@@ -112,6 +124,14 @@ python scripts/evaluate.py
 | Live calls, transfer to a real phone, answer within two rings | **Not yet tested.** Needs the accounts above. |
 
 The Docker set-up has not been run on a fresh machine yet.
+
+Run the live page yourself, with nothing to sign up for:
+
+```bash
+docker build -f live/Dockerfile -t reception-live . && docker run --rm -p 10000:10000 reception-live
+```
+
+Then open http://localhost:10000.
 
 ## Handing over to a client
 
